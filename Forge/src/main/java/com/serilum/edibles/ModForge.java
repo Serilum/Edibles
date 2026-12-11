@@ -1,7 +1,7 @@
 package com.serilum.edibles;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.edibles.forge.config.IntegrateForgeConfig;
 import com.serilum.edibles.forge.events.ForgeEdibleEvent;
 import com.serilum.edibles.util.Reference;

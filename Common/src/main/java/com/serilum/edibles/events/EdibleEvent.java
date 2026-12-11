@@ -1,6 +1,6 @@
 package com.serilum.edibles.events;
 
-import com.natamus.collective.functions.WorldFunctions;
+import com.serilum.collective.functions.WorldFunctions;
 import com.serilum.edibles.config.ConfigHandler;
 import com.serilum.edibles.util.Util;
 import net.minecraft.core.BlockPos;
@@ -140,7 +140,7 @@ public class EdibleEvent {
 			return InteractionResult.PASS;
 		}
 		
-		player.swingAndResetAttackStrength(hand, SwingAnimation.DEFAULT, false);
+		player.swing(hand, SwingAnimation.DEFAULT, false);
 		
 		Util.setPlayerUse(playername);
 		if (!player.isCreative()) {
