@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "edibles",
-  "version": "4.6",
+  "version": "4.7",
 
   "name": "Edibles",
   "description": "Makes lots of ingredients edible, after which the player receives a short status effect.",
@@ -23,7 +23,7 @@
     "fabric-api": "*",
     "minecraft": ">=26.4",
     "java": ">=25",
-    "collective": ">=9.2"
+    "collective": ">=9.8"
   },
 
   "custom": {

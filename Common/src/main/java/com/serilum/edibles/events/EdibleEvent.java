@@ -27,8 +27,8 @@ public class EdibleEvent {
 	private static Map<String, Map<Item, Integer>> playeruses = new HashMap<String, Map<Item,Integer>>();
 	private static int currentday = -1;
 	
-	public static boolean onBlockRightClick(Level world, Player player, InteractionHand hand, BlockPos pos, BlockHitResult hitVec) {
-		if (world.isClientSide()) {
+	public static boolean onBlockRightClick(Level level, Player player, InteractionHand hand, BlockPos pos, BlockHitResult hitVec) {
+		if (level.isClientSide()) {
 			return true;
 		}
 		
@@ -43,9 +43,9 @@ public class EdibleEvent {
 		return true;
 	}
 	
-	public static InteractionResult onClickEmpty(Player player, Level world, InteractionHand hand) {
+	public static InteractionResult onClickEmpty(Player player, Level level, InteractionHand hand) {
 		ItemStack itemstack = player.getItemInHand(hand);
-		if (world.isClientSide()) {
+		if (level.isClientSide()) {
 			return InteractionResult.PASS;
 		}
 		
@@ -128,10 +128,10 @@ public class EdibleEvent {
 			
 			BlockPos pos = player.blockPosition();
 			int r = ConfigHandler.glowEntitiesAroundAffectedRadiusBlocks;
-			MobEffectInstance effect = new MobEffectInstance(MobEffects.GLOWING, ConfigHandler.glowEntityDurationSeconds*200);
 
-			for (Entity ne : world.getEntities(player, new AABB(pos.getX() - r, pos.getY() - r, pos.getZ() - r, pos.getX() + r, pos.getY() + r, pos.getZ() + r))) {
+			for (Entity ne : level.getEntities(player, new AABB(pos.getX() - r, pos.getY() - r, pos.getZ() - r, pos.getX() + r, pos.getY() + r, pos.getZ() + r))) {
 				if (ne instanceof LivingEntity && (!(ne instanceof Player))) {
+					MobEffectInstance effect = new MobEffectInstance(MobEffects.GLOWING, ConfigHandler.glowEntityDurationSeconds*20);
 					((LivingEntity) ne).addEffect(effect);
 				}
 			}		
@@ -148,7 +148,7 @@ public class EdibleEvent {
 		}
 
 		if (ConfigHandler.maxItemUsesPerDaySingleItem != -1 || ConfigHandler.maxItemUsesPerDayTotal != -1) {
-			int days = WorldFunctions.getTotalDaysPassed((ServerLevel)world);
+			int days = WorldFunctions.getTotalDaysPassed((ServerLevel)level);
 			if (currentday != days) {
 				playeruses = new HashMap<String, Map<Item, Integer>>();
 				currentday = days;
